@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>📋 Task Manager Dashboard</h1>
+
+        <a href="/add">
+            <button class="add-btn">
+                ➕ Add Task
+            </button>
+        </a>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <h1>{{ tasks|length }}</h1>
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for task in tasks %}
+
+        <tr>
+
+            <td>{{ task.id }}</td>
+
+            <td>{{ task.title }}</td>
+
+            <td>
+
+                {% if task.status == "Completed" %}
+                    <span class="completed">
+                        ✅ Completed
+                    </span>
+                {% else %}
+                    <span class="pending">
+                        ⏳ Pending
+                    </span>
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if task.status == "Pending" %}
+                <a href="/complete/{{ task.id }}"
+                   class="complete-btn">
+                    Complete
+                </a>
+                {% endif %}
+
+                <a href="/delete/{{ task.id }}"
+                   class="delete-btn"
+                   onclick="return confirm('Delete Task?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
